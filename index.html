@@ -2,103 +2,183 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UNREAD</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNREAD</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #fff0f5;
-      font-family: Arial, sans-serif;
-      color: #75616d;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .login-box {
-      width: 88%;
-      max-width: 380px;
-      padding: 35px 25px;
-      background: #fffaf5;
-      border: 2px solid #f6dce7;
-      border-radius: 24px;
-      text-align: center;
-      box-shadow: 0 8px 25px #e8b9cd55;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fff0f5;
+  font-family: Arial, sans-serif;
+  color: #75616d;
+  padding: 20px;
+}
 
-    .logo {
-      font-size: 42px;
-      margin-bottom: 8px;
-    }
+.login-box,
+.live-page {
+  width: 100%;
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 28px 22px;
+  background: #fffaf5;
+  border: 2px solid #f6dce7;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #e8b9cd55;
+}
 
-    h1 {
-      letter-spacing: 5px;
-      color: #d58eae;
-      margin-bottom: 8px;
-    }
+.logo {
+  font-size: 42px;
+}
 
-    .subtitle {
-      font-size: 13px;
-      color: #b49aa8;
-      margin-bottom: 28px;
-    }
+h1 {
+  color: #d58eae;
+  letter-spacing: 5px;
+}
 
-    input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0;
-      border: 1px solid #f0d5e1;
-      border-radius: 12px;
-      background: #fff;
-      font-size: 15px;
-      outline: none;
-    }
+.subtitle {
+  color: #b49aa8;
+  font-size: 13px;
+}
 
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 18px;
-      border: none;
-      border-radius: 12px;
-      background: #e8a9c3;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #f0d5e1;
+  border-radius: 12px;
+  background: white;
+  font-size: 15px;
+}
 
-    button:active {
-      background: #d58eae;
-    }
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #e8a9c3;
+  color: white;
+  font-size: 16px;
+}
 
-    .footer {
-      margin-top: 25px;
-      font-size: 11px;
-      color: #c6adb9;
-    }
-  </style>
+button:active {
+  background: #d58eae;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #c6adb9;
+}
+
+.live-page {
+  display: none;
+}
+
+.live-title {
+  color: #d58eae;
+}
+
+.live-screen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f8e5ed;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bd829e;
+  font-size: 18px;
+}
+
+.live-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.live-dot {
+  color: #e66d83;
+}
+
+.chat-box {
+  background: #fff0f5;
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 150px;
+  font-size: 14px;
+}
+
+.chat-box p {
+  margin: 10px 0;
+}
+
+@media (max-width: 480px) {
+  .login-box,
+  .live-page {
+    margin: 35px auto;
+  }
+}
+</style>
 </head>
 
-#直播間
+<body>
 
-<div id="live-page" style="display:none; max-width:500px; margin:30px auto; padding:20px; background:#fffaf5; border-radius:20px; color:#75616d;">
+<!-- 登入頁面 -->
+<div class="login-box" id="login-page">
 
-  <h2 style="color:#d58eae;">♡ LIVE STREAM</h2>
+  <div class="logo">✉️</div>
 
-  <div style="background:#f8e5ed; height:200px; border-radius:15px; display:flex; align-items:center; justify-content:center;">
-    <span style="color:#bd829e;">直播畫面 ♡</span>
+  <h1>UNREAD</h1>
+
+  <p class="subtitle">
+    A little place for your messages.
+  </p>
+
+  <input
+    type="text"
+    id="username"
+    placeholder="Your name"
+  >
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Password"
+  >
+
+  <button onclick="login()">LOGIN</button>
+
+  <p class="footer">
+    Welcome back ♡
+  </p>
+
+</div>
+
+<!-- 直播頁面 -->
+<div class="live-page" id="live-page">
+
+  <h2 class="live-title">♡ LIVE STREAM</h2>
+
+  <div class="live-screen">
+    直播畫面 ♡
   </div>
 
-  <p>🔴 LIVE　觀看人數：128</p>
+  <div class="live-info">
+    <span class="live-dot">● LIVE</span>
+    <span>觀看人數：128</span>
+  </div>
 
   <h3>聊天室</h3>
 
-  <div style="background:#fff0f5; padding:12px; border-radius:12px;">
+  <div class="chat-box" id="chat-box">
     <p>小兔兔：今天也來看直播了 ♡</p>
     <p>MilkTea：好期待今天的內容！</p>
     <p>星星：晚上好～</p>
@@ -107,23 +187,9 @@
 
 </div>
 
-<body>
-  <div class="login-box">
-    <div class="logo">✉️</div>
-    <h1>UNREAD</h1>
-    <p class="subtitle">A little place for your messages.</p>
-
-    <input type="text" placeholder="Your name" id="username">
-    <input type="password" placeholder="Password" id="password">
-
-    <button onclick="login()">LOGIN</button>
-
-    <p class="footer">Welcome back ♡</p>
-  </div>
-
-  <script>
-    
+<script>
 function login() {
+
   const name = document.getElementById("username").value;
   const password = document.getElementById("password").value;
 
@@ -132,10 +198,12 @@ function login() {
     return;
   }
 
-  document.querySelector(".login-box").style.display = "none";
-  document.getElementById("live-page").style.display = "block";
-}
+  document.getElementById("login-page").style.display = "none";
 
-  </script>
+  document.getElementById("live-page").style.display = "block";
+
+}
+</script>
+
 </body>
 </html>
