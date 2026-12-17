@@ -32,6 +32,11 @@ body {
   box-shadow: 0 8px 25px #e8b9cd55;
 }
 
+.login-box {
+  position: relative;
+  padding-bottom: 145px;
+}
+
 .logo {
   font-size: 42px;
 }
@@ -65,6 +70,7 @@ button {
   background: #e8a9c3;
   color: white;
   font-size: 16px;
+  cursor: pointer;
 }
 
 button:active {
@@ -77,6 +83,65 @@ button:active {
   color: #c6adb9;
 }
 
+/* 杯子造型便條紙 */
+.memo {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  width: 120px;
+  height: 90px;
+}
+
+.cup {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 82px;
+  height: 66px;
+  background: #f8e6bd;
+  border: 2px solid #e7c994;
+  border-radius: 8px 8px 20px 20px;
+  transform: rotate(-5deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  z-index: 1;
+}
+
+.cup::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: -3px;
+  width: 82px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff0d2;
+  border: 2px solid #e7c994;
+}
+
+.cup::after {
+  content: "";
+  position: absolute;
+  right: -21px;
+  top: 12px;
+  width: 24px;
+  height: 29px;
+  border: 5px solid #e7c994;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.memo-text {
+  font-size: 10px;
+  color: #94794f;
+  z-index: 2;
+  line-height: 1.5;
+}
+
+/* 直播頁面 */
 .live-page {
   display: none;
 }
@@ -145,7 +210,7 @@ button:active {
   <input
     type="text"
     id="username"
-    placeholder="Your name"
+    placeholder="請輸入你的暱稱"
   >
 
   <input
@@ -159,6 +224,15 @@ button:active {
   <p class="footer">
     Welcome back ♡
   </p>
+
+  <!-- 杯子造型便條紙 -->
+  <div class="memo">
+    <div class="cup">
+      <div class="memo-text">
+        MEMO
+      </div>
+    </div>
+  </div>
 
 </div>
 
@@ -188,21 +262,30 @@ button:active {
 </div>
 
 <script>
+
+// 固定密碼：之後請把這裡改成你決定的密碼
+const CORRECT_PASSWORD = "CHANGE_ME";
+
 function login() {
 
-  const name = document.getElementById("username").value;
+  const name = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
 
-  if (name.trim() === "" || password.trim() === "") {
+  if (name === "" || password.trim() === "") {
     alert("Please fill in both fields ♡");
     return;
   }
 
-  document.getElementById("login-page").style.display = "none";
+  if (password !== CORRECT_PASSWORD) {
+    alert("Password is incorrect ♡");
+    return;
+  }
 
+  document.getElementById("login-page").style.display = "none";
   document.getElementById("live-page").style.display = "block";
 
 }
+
 </script>
 
 </body>
