@@ -283,6 +283,7 @@ function login() {
 
   document.getElementById("login-page").style.display = "none";
   document.getElementById("live-page").style.display = "block";
+  startChat();
 
 // 顯示玩家暱稱
 const chatBox = document.getElementById("chat-box");
@@ -292,6 +293,37 @@ welcomeMessage.textContent = name + "：進入了直播間 ♡";
 
 chatBox.appendChild(welcomeMessage);
 
+}
+
+
+const messages = [
+  "小兔兔：今天也來看直播了 ♡",
+  "MilkTea：好期待今天的內容！",
+  "星星：晚上好～",
+  "Pudding：今天會聊什麼呢？"
+];
+
+let messageIndex = 0;
+
+function addMessage() {
+  const chatBox = document.getElementById("chat-box");
+  const message = document.createElement("p");
+  message.textContent = messages[messageIndex];
+
+  chatBox.appendChild(message);
+
+  messageIndex = (messageIndex + 1) % messages.length;
+
+  // 保持聊天室捲動到最下面
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+let chatTimer = null;
+
+function startChat() {
+  if (chatTimer !== null) return;
+
+  chatTimer = setInterval(addMessage, 4000);
 }
 
 </script>
