@@ -150,6 +150,47 @@ button:active {
   color: #d58eae;
 }
 
+
+/* 網紅資訊區 */
+.streamer-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 12px;
+  background: #fff0f5;
+  border-radius: 15px;
+}
+
+.streamer-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #f6dce7;
+  border: 2px solid #edc4d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bd829e;
+  font-size: 12px;
+}
+
+.streamer-details {
+  flex: 1;
+}
+
+.streamer-name {
+  font-size: 15px;
+  color: #a87590;
+  font-weight: bold;
+}
+
+.streamer-description {
+  font-size: 12px;
+  color: #b49aa8;
+  margin-top: 5px;
+}
+
 .live-screen {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -240,6 +281,26 @@ button:active {
 <div class="live-page" id="live-page">
 
   <h2 class="live-title">♡ LIVE STREAM</h2>
+  
+<!-- 網紅資訊區 -->
+<div class="streamer-info">
+
+  <div class="streamer-avatar">
+    AVATAR
+  </div>
+
+  <div class="streamer-details">
+    <div class="streamer-name">
+      網紅名稱
+    </div>
+
+    <div class="streamer-description">
+      直播標題
+    </div>
+  </div>
+
+</div>
+
 
   <div class="live-screen">
     直播畫面 ♡
