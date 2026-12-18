@@ -14,152 +14,134 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #fff0f5;
-  font-family: Arial, sans-serif;
-  color: #75616d;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #fff1f5;
+  color: #775967;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 20px;
 }
 
-.login-box,
-.live-page {
-  width: 100%;
-  max-width: 420px;
-  margin: 50px auto;
-  padding: 28px 22px;
-  background: #fffaf5;
-  border: 2px solid #f6dce7;
-  border-radius: 22px;
-  box-shadow: 0 8px 25px #e8b9cd55;
-}
-
-.login-box {
+/* 登入頁 */
+.login-page {
   position: relative;
-  padding-bottom: 145px;
+  width: 100%;
+  max-width: 380px;
+  background: #fffaf8;
+  border: 2px solid #f4d6e1;
+  border-radius: 25px;
+  padding: 35px 25px 45px;
+  text-align: center;
+  box-shadow: 0 8px 25px #e9bfd080;
 }
 
 .logo {
-  font-size: 42px;
-}
-
-h1 {
-  color: #d58eae;
+  font-size: 32px;
+  font-weight: bold;
   letter-spacing: 5px;
+  color: #d58eac;
+  margin-bottom: 8px;
 }
 
 .subtitle {
-  color: #b49aa8;
   font-size: 13px;
+  color: #b99aa8;
+  margin-bottom: 28px;
 }
 
-input {
+.login-page input {
   width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 1px solid #f0d5e1;
-  border-radius: 12px;
-  background: white;
-  font-size: 15px;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #efd3df;
+  border-radius: 15px;
+  background: #fff;
+  color: #775967;
+  outline: none;
 }
 
-button {
+.login-page button {
   width: 100%;
-  padding: 14px;
-  margin-top: 18px;
+  margin-top: 15px;
+  padding: 13px;
   border: none;
-  border-radius: 12px;
-  background: #e8a9c3;
+  border-radius: 15px;
+  background: #e9b6ca;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
 }
 
-button:active {
-  background: #d58eae;
+.login-page button:hover {
+  background: #d99bb5;
 }
 
-.footer {
-  margin-top: 25px;
-  font-size: 11px;
-  color: #c6adb9;
+.error {
+  color: #d77c91;
+  font-size: 12px;
+  margin-top: 10px;
 }
 
-/* 杯子造型便條紙 */
+/* MEMO */
 .memo {
   position: absolute;
-  left: 22px;
-  bottom: 18px;
-  width: 120px;
-  height: 90px;
-}
-
-.cup {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 82px;
-  height: 66px;
-  background: #f8e6bd;
-  border: 2px solid #e7c994;
-  border-radius: 8px 8px 20px 20px;
-  transform: rotate(-5deg);
+  left: -12px;
+  bottom: -15px;
+  width: 75px;
+  height: 65px;
+  background: #fff0a8;
+  border-radius: 8px;
+  transform: rotate(-9deg);
+  box-shadow: 2px 4px 8px #00000020;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 8px;
-  z-index: 1;
+  font-size: 13px;
+  font-weight: bold;
+  color: #a58a55;
 }
 
-.cup::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: -3px;
-  width: 82px;
-  height: 12px;
-  border-radius: 50%;
-  background: #fff0d2;
-  border: 2px solid #e7c994;
-}
-
-.cup::after {
-  content: "";
-  position: absolute;
-  right: -21px;
-  top: 12px;
-  width: 24px;
-  height: 29px;
-  border: 5px solid #e7c994;
-  border-radius: 50%;
-  z-index: -1;
-}
-
-.memo-text {
-  font-size: 10px;
-  color: #94794f;
-  z-index: 2;
-  line-height: 1.5;
-}
-
-/* 直播頁面 */
+/* 直播頁 */
 .live-page {
   display: none;
+  width: 100%;
+  max-width: 650px;
+  background: #fffaf8;
+  border-radius: 22px;
+  padding: 20px;
+  border: 2px solid #f4d6e1;
+  box-shadow: 0 8px 25px #e9bfd080;
 }
 
-.live-title {
-  color: #d58eae;
+.live-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
 }
 
+.live-logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #d58eac;
+  letter-spacing: 3px;
+}
 
-/* 網紅資訊區 */
+.live-status {
+  background: #f5a6b8;
+  color: white;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* 網紅資訊 */
 .streamer-info {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 18px 0;
-  padding: 12px;
-  background: #fff0f5;
-  border-radius: 15px;
+  margin-bottom: 15px;
 }
 
 .streamer-avatar {
@@ -177,82 +159,105 @@ button:active {
   height: 100%;
   object-fit: cover;
 }
-.streamer-details {
-  flex: 1;
-}
 
 .streamer-name {
-  font-size: 15px;
-  color: #a87590;
   font-weight: bold;
+  font-size: 15px;
+  color: #a96f8c;
 }
 
 .streamer-description {
   font-size: 12px;
-  color: #b49aa8;
+  color: #b99aa8;
   margin-top: 5px;
 }
 
-.live-screen {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #f8e5ed;
-  border-radius: 15px;
+/* 直播畫面 */
+.stream-screen {
+  height: 260px;
+  background: #f8e5ec;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #bd829e;
+  color: #c18ca5;
   font-size: 18px;
+  margin-bottom: 15px;
+  text-align: center;
 }
 
-.live-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  margin: 15px 0;
+/* 觀眾數 */
+.viewer-count {
+  font-size: 12px;
+  color: #b99aa8;
+  margin-bottom: 12px;
 }
 
-.live-dot {
-  color: #e66d83;
-}
-
+/* 聊天室 */
 .chat-box {
-  background: #fff0f5;
-  padding: 12px;
+  background: #fff2f6;
+  border-radius: 15px;
+  padding: 15px;
+  height: 220px;
+  overflow-y: auto;
+}
+
+.chat-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #c18ca5;
+  margin-bottom: 10px;
+}
+
+.message {
+  font-size: 13px;
+  margin: 8px 0;
+  color: #806675;
+  overflow-wrap: anywhere;
+}
+
+.message strong {
+  color: #cf91ad;
+}
+
+/* 聊天輸入 */
+.chat-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #efd3df;
   border-radius: 12px;
-  min-height: 150px;
-  font-size: 14px;
+  outline: none;
 }
 
-.chat-box p {
-  margin: 10px 0;
-}
-
-@media (max-width: 480px) {
-  .login-box,
-  .live-page {
-    margin: 35px auto;
-  }
+.chat-input button {
+  border: none;
+  border-radius: 12px;
+  padding: 0 15px;
+  background: #e9b6ca;
+  color: white;
+  cursor: pointer;
 }
 </style>
 </head>
 
 <body>
 
-<!-- 登入頁面 -->
-<div class="login-box" id="login-page">
+<!-- 登入頁 -->
+<div class="login-page" id="loginPage">
 
-  <div class="logo">✉️</div>
-
-  <h1>UNREAD</h1>
-
-  <p class="subtitle">
-    A little place for your messages.
-  </p>
+  <div class="logo">UNREAD</div>
+  <div class="subtitle">Welcome to the room.</div>
 
   <input
     type="text"
-    id="username"
+    id="playerName"
     placeholder="請輸入你的暱稱"
   >
 
@@ -264,130 +269,177 @@ button:active {
 
   <button onclick="login()">LOGIN</button>
 
-  <p class="footer">
-    Welcome back ♡
-  </p>
+  <div class="error" id="errorMessage"></div>
 
-  <!-- 杯子造型便條紙 -->
-  <div class="memo">
-    <div class="cup">
-      <div class="memo-text">
-        MEMO
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- 直播頁面 -->
-<div class="live-page" id="live-page">
-
-  <h2 class="live-title">♡ LIVE STREAM</h2>
-  
-<!-- 網紅資訊區 -->
-<div class="streamer-info">
-
-  <div class="streamer-avatar">
-    AVATAR
-  </div>
-
-  <div class="streamer-details">
-    <div class="streamer-name">
-      網紅名稱
-    </div>
-
-    <div class="streamer-description">
-      直播標題
-    </div>
-  </div>
+  <div class="memo">MEMO</div>
 
 </div>
 
 
-  <div class="live-screen">
-    直播畫面 ♡
+<!-- 直播頁 -->
+<div class="live-page" id="livePage">
+
+  <div class="live-header">
+    <div class="live-logo">UNREAD</div>
+    <div class="live-status">● LIVE</div>
   </div>
 
-  <div class="live-info">
-    <span class="live-dot">● LIVE</span>
-    <span>觀看人數：128</span>
+  <!-- 網紅資訊 -->
+  <div class="streamer-info">
+
+    <div class="streamer-avatar">
+      <img src="avatar.png" alt="網紅頭像">
+    </div>
+
+    <div>
+      <div class="streamer-name">網紅名稱</div>
+      <div class="streamer-description">直播標題</div>
+    </div>
+
   </div>
 
-  <h3>聊天室</h3>
+  <!-- 直播畫面 -->
+  <div class="stream-screen">
+    LIVE STREAM
+  </div>
 
-  <div class="chat-box" id="chat-box">
-    <p>小兔兔：今天也來看直播了 ♡</p>
-    <p>MilkTea：好期待今天的內容！</p>
-    <p>星星：晚上好～</p>
-    <p>Pudding：今天會聊什麼呢？</p>
+  <div class="viewer-count">
+    ● 128 人正在觀看
+  </div>
+
+  <!-- 聊天室 -->
+  <div class="chat-box" id="chatBox">
+
+    <div class="chat-title">CHAT ROOM</div>
+
+  </div>
+
+  <!-- 輸入留言 -->
+  <div class="chat-input">
+    <input
+      type="text"
+      id="chatInput"
+      placeholder="輸入訊息..."
+    >
+    <button onclick="sendMessage()">送出</button>
   </div>
 
 </div>
+
 
 <script>
 
-// 固定密碼：之後請把這裡改成你決定的密碼
+/* 密碼設定 */
 const CORRECT_PASSWORD = "CHANGE_ME";
 
-function login() {
-
-  const name = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (name === "" || password.trim() === "") {
-    alert("Please fill in both fields ♡");
-    return;
-  }
-
-  if (password !== CORRECT_PASSWORD) {
-    alert("Password is incorrect ♡");
-    return;
-  }
-
-  document.getElementById("login-page").style.display = "none";
-  document.getElementById("live-page").style.display = "block";
-  startChat();
-
-// 顯示玩家暱稱
-const chatBox = document.getElementById("chat-box");
-
-const welcomeMessage = document.createElement("p");
-welcomeMessage.textContent = name + "：進入了直播間 ♡";
-
-chatBox.appendChild(welcomeMessage);
-
-}
-
-
+/* 聊天訊息 */
 const messages = [
-  "小兔兔：今天也來看直播了 ♡",
-  "MilkTea：好期待今天的內容！",
-  "星星：晚上好～",
-  "Pudding：今天會聊什麼呢？"
+  ["小兔子", "今天也來看直播了！"],
+  ["草莓牛奶", "晚安～"],
+  ["匿名", "今天的直播好像有點不一樣？"],
+  ["奶油餅乾", "剛剛有人看到嗎？"],
+  ["小星星", "直播開始了！"]
 ];
 
 let messageIndex = 0;
 
-function addMessage() {
-  const chatBox = document.getElementById("chat-box");
-  const message = document.createElement("p");
-  message.textContent = messages[messageIndex];
+
+/* 登入 */
+function login() {
+
+  const name = document.getElementById("playerName").value.trim();
+  const password = document.getElementById("password").value;
+
+  const error = document.getElementById("errorMessage");
+
+  if (name === "") {
+    error.textContent = "請輸入暱稱。";
+    return;
+  }
+
+  if (password !== CORRECT_PASSWORD) {
+    error.textContent = "密碼錯誤。";
+    return;
+  }
+
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("livePage").style.display = "block";
+
+  addMessage(name, "進入了直播間。");
+
+  startChat();
+}
+
+
+/* 新增聊天訊息 */
+function addMessage(name, content) {
+
+  const chatBox = document.getElementById("chatBox");
+
+  const message = document.createElement("div");
+  message.className = "message";
+
+  const user = document.createElement("strong");
+  user.textContent = name + "：";
+
+  const text = document.createTextNode(content);
+
+  message.appendChild(user);
+  message.appendChild(text);
 
   chatBox.appendChild(message);
 
-  messageIndex = (messageIndex + 1) % messages.length;
-
-  // 保持聊天室捲動到最下面
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-let chatTimer = null;
 
+/* 自動聊天 */
 function startChat() {
-  if (chatTimer !== null) return;
 
-  chatTimer = setInterval(addMessage, 4000);
+  setInterval(function() {
+
+    if (messageIndex >= messages.length) {
+      return;
+    }
+
+    addMessage(
+      messages[messageIndex][0],
+      messages[messageIndex][1]
+    );
+
+    messageIndex++;
+
+  }, 4000);
+
 }
+
+
+/* 玩家留言 */
+function sendMessage() {
+
+  const input = document.getElementById("chatInput");
+  const name = document.getElementById("playerName").value.trim();
+  const content = input.value.trim();
+
+  if (content === "") {
+    return;
+  }
+
+  addMessage(name, content);
+
+  input.value = "";
+
+}
+
+
+/* Enter 也可以送出留言 */
+document.getElementById("chatInput").addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+
+});
 
 </script>
 
