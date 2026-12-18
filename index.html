@@ -284,6 +284,14 @@ function login() {
   document.getElementById("login-page").style.display = "none";
   document.getElementById("live-page").style.display = "block";
 
+// 顯示玩家暱稱
+const chatBox = document.getElementById("chat-box");
+
+const welcomeMessage = document.createElement("p");
+welcomeMessage.textContent = name + "：進入了直播間 ♡";
+
+chatBox.appendChild(welcomeMessage);
+
 }
 
 </script>
