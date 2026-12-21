@@ -186,6 +186,19 @@ body {
   text-align: center;
 }
 
+/* 直播時間 */
+.live-time {
+  font-size: 12px;
+  color: #b99aa8;
+  margin-bottom: 8px;
+}
+
+#liveTimer {
+  color: #d58eac;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 觀眾數 */
 .viewer-count {
   font-size: 12px;
@@ -220,7 +233,7 @@ body {
   color: #cf91ad;
 }
 
-/* 聊天輸入 */
+/* 玩家留言 */
 .chat-input {
   display: flex;
   gap: 8px;
@@ -303,6 +316,12 @@ body {
     LIVE STREAM
   </div>
 
+  <!-- 直播計時 -->
+  <div class="live-time">
+    LIVE TIME：
+    <span id="liveTimer">00:00:00</span>
+  </div>
+
   <div class="viewer-count">
     ● 128 人正在觀看
   </div>
@@ -314,7 +333,7 @@ body {
 
   </div>
 
-  <!-- 輸入留言 -->
+  <!-- 玩家留言 -->
   <div class="chat-input">
     <input
       type="text"
@@ -332,7 +351,7 @@ body {
 /* 密碼設定 */
 const CORRECT_PASSWORD = "Abc";
 
-/* 聊天訊息 */
+/* 自動聊天訊息 */
 const messages = [
   ["小兔子", "今天也來看直播了！"],
   ["草莓牛奶", "晚安～"],
@@ -342,6 +361,8 @@ const messages = [
 ];
 
 let messageIndex = 0;
+let liveSeconds = 0;
+let liveTimerStarted = false;
 
 
 /* 登入 */
@@ -368,6 +389,7 @@ function login() {
   addMessage(name, "進入了直播間。");
 
   startChat();
+  startLiveTimer();
 }
 
 
@@ -410,6 +432,29 @@ function startChat() {
     messageIndex++;
 
   }, 4000);
+
+}
+
+
+/* 直播計時 */
+function startLiveTimer() {
+
+  if (liveTimerStarted) return;
+
+  liveTimerStarted = true;
+
+  setInterval(function() {
+
+    liveSeconds++;
+
+    const hours = String(Math.floor(liveSeconds / 3600)).padStart(2, "0");
+    const minutes = String(Math.floor((liveSeconds % 3600) / 60)).padStart(2, "0");
+    const seconds = String(liveSeconds % 60).padStart(2, "0");
+
+    document.getElementById("liveTimer").textContent =
+      hours + ":" + minutes + ":" + seconds;
+
+  }, 1000);
 
 }
 
