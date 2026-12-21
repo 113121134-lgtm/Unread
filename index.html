@@ -23,7 +23,6 @@ body {
   padding: 20px;
 }
 
-/* 登入頁 */
 .login-page {
   position: relative;
   width: 100%;
@@ -56,7 +55,7 @@ body {
   margin: 8px 0;
   border: 1px solid #efd3df;
   border-radius: 15px;
-  background: #fff;
+  background: white;
   color: #775967;
   outline: none;
 }
@@ -73,17 +72,12 @@ body {
   cursor: pointer;
 }
 
-.login-page button:hover {
-  background: #d99bb5;
-}
-
 .error {
   color: #d77c91;
   font-size: 12px;
   margin-top: 10px;
 }
 
-/* MEMO */
 .memo {
   position: absolute;
   left: -12px;
@@ -102,7 +96,6 @@ body {
   color: #a58a55;
 }
 
-/* 直播頁 */
 .live-page {
   display: none;
   width: 100%;
@@ -136,7 +129,6 @@ body {
   font-size: 12px;
 }
 
-/* 網紅資訊 */
 .streamer-info {
   display: flex;
   align-items: center;
@@ -172,7 +164,6 @@ body {
   margin-top: 5px;
 }
 
-/* 直播畫面 */
 .stream-screen {
   height: 260px;
   background: #f8e5ec;
@@ -186,7 +177,6 @@ body {
   text-align: center;
 }
 
-/* 直播時間 */
 .live-time {
   font-size: 12px;
   color: #b99aa8;
@@ -199,14 +189,12 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 觀眾數 */
 .viewer-count {
   font-size: 12px;
   color: #b99aa8;
   margin-bottom: 12px;
 }
 
-/* 聊天室 */
 .chat-box {
   background: #fff2f6;
   border-radius: 15px;
@@ -223,17 +211,26 @@ body {
 }
 
 .message {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
   font-size: 13px;
-  margin: 8px 0;
+  margin: 10px 0;
   color: #806675;
   overflow-wrap: anywhere;
+}
+
+.message-time {
+  color: #b99aa8;
+  font-size: 10px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .message strong {
   color: #cf91ad;
 }
 
-/* 玩家留言 */
 .chat-input {
   display: flex;
   gap: 8px;
@@ -262,23 +259,16 @@ body {
 
 <body>
 
-<!-- 登入頁 -->
 <div class="login-page" id="loginPage">
 
   <div class="logo">UNREAD</div>
   <div class="subtitle">Welcome to the room.</div>
 
-  <input
-    type="text"
-    id="playerName"
-    placeholder="請輸入你的暱稱"
-  >
+  <input type="text" id="playerName"
+    placeholder="請輸入你的暱稱">
 
-  <input
-    type="password"
-    id="password"
-    placeholder="Password"
-  >
+  <input type="password" id="password"
+    placeholder="Password">
 
   <button onclick="login()">LOGIN</button>
 
@@ -289,7 +279,6 @@ body {
 </div>
 
 
-<!-- 直播頁 -->
 <div class="live-page" id="livePage">
 
   <div class="live-header">
@@ -297,7 +286,6 @@ body {
     <div class="live-status">● LIVE</div>
   </div>
 
-  <!-- 網紅資訊 -->
   <div class="streamer-info">
 
     <div class="streamer-avatar">
@@ -311,12 +299,10 @@ body {
 
   </div>
 
-  <!-- 直播畫面 -->
   <div class="stream-screen">
     LIVE STREAM
   </div>
 
-  <!-- 直播計時 -->
   <div class="live-time">
     LIVE TIME：
     <span id="liveTimer">00:00:00</span>
@@ -326,20 +312,13 @@ body {
     ● 128 人正在觀看
   </div>
 
-  <!-- 聊天室 -->
   <div class="chat-box" id="chatBox">
-
     <div class="chat-title">CHAT ROOM</div>
-
   </div>
 
-  <!-- 玩家留言 -->
   <div class="chat-input">
-    <input
-      type="text"
-      id="chatInput"
-      placeholder="輸入訊息..."
-    >
+    <input type="text" id="chatInput"
+      placeholder="輸入訊息...">
     <button onclick="sendMessage()">送出</button>
   </div>
 
@@ -348,10 +327,8 @@ body {
 
 <script>
 
-/* 密碼設定 */
 const CORRECT_PASSWORD = "Abc";
 
-/* 自動聊天訊息 */
 const messages = [
   ["小兔子", "今天也來看直播了！"],
   ["草莓牛奶", "晚安～"],
@@ -364,13 +341,10 @@ let messageIndex = 0;
 let liveSeconds = 0;
 let liveTimerStarted = false;
 
-
-/* 登入 */
 function login() {
 
   const name = document.getElementById("playerName").value.trim();
   const password = document.getElementById("password").value;
-
   const error = document.getElementById("errorMessage");
 
   if (name === "") {
@@ -393,6 +367,19 @@ function login() {
 }
 
 
+/* 取得目前時間 */
+function getCurrentTime() {
+
+  const now = new Date();
+
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+
+  return hours + ":" + minutes;
+
+}
+
+
 /* 新增聊天訊息 */
 function addMessage(name, content) {
 
@@ -401,11 +388,16 @@ function addMessage(name, content) {
   const message = document.createElement("div");
   message.className = "message";
 
+  const time = document.createElement("span");
+  time.className = "message-time";
+  time.textContent = getCurrentTime();
+
   const user = document.createElement("strong");
   user.textContent = name + "：";
 
   const text = document.createTextNode(content);
 
+  message.appendChild(time);
   message.appendChild(user);
   message.appendChild(text);
 
@@ -466,9 +458,7 @@ function sendMessage() {
   const name = document.getElementById("playerName").value.trim();
   const content = input.value.trim();
 
-  if (content === "") {
-    return;
-  }
+  if (content === "") return;
 
   addMessage(name, content);
 
@@ -477,7 +467,7 @@ function sendMessage() {
 }
 
 
-/* Enter 也可以送出留言 */
+/* Enter 送出 */
 document.getElementById("chatInput").addEventListener("keydown", function(event) {
 
   if (event.key === "Enter") {
