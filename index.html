@@ -317,8 +317,8 @@ body {
   </div>
 
   <div class="viewer-count">
-    ● 128 人正在觀看
-  </div>
+  ● <span id="viewerCount">128</span> 人正在觀看
+   <div>
 
   <div class="chat-box" id="chatBox">
     <div class="chat-title">CHAT ROOM</div>
@@ -336,6 +336,22 @@ body {
 <script>
 
 const CORRECT_PASSWORD = "Abc";
+
+let viewerCount = 128;
+
+function startViewerCount() {
+  setInterval(function() {
+    const change = Math.floor(Math.random() * 5) - 2;
+
+    viewerCount += change;
+
+    if (viewerCount < 100) {
+      viewerCount = 100;
+    }
+
+    document.getElementById("viewerCount").textContent = viewerCount;
+  }, 5000);
+}
 
 const messages = [
   ["小兔子", "今天也來看直播了！"],
