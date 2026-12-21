@@ -339,17 +339,24 @@ const CORRECT_PASSWORD = "Abc";
 
 let viewerCount = 128;
 
-function startViewerCount() {
-  setInterval(function() {
-    const change = Math.floor(Math.random() * 5) - 2;
+let viewerCount = 128;
 
-    viewerCount += change;
+function startViewerCount() {
+  const viewerElement = document.getElementById("viewerCount");
+
+  if (!viewerElement) return;
+
+  setInterval(function() {
+    const changes = [-2, -1, 1, 2];
+    const randomIndex = Math.floor(Math.random() * changes.length);
+
+    viewerCount += changes[randomIndex];
 
     if (viewerCount < 100) {
       viewerCount = 100;
     }
 
-    document.getElementById("viewerCount").textContent = viewerCount;
+    viewerElement.textContent = viewerCount;
   }, 5000);
 }
 
