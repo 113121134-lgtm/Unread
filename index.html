@@ -121,13 +121,27 @@ body {
   letter-spacing: 3px;
 }
 
+
 .live-status {
-  background: #f5a6b8;
+  background: #f05b70;
   color: white;
   border-radius: 8px;
   padding: 5px 10px;
   font-size: 12px;
+  font-weight: bold;
+  animation: livePulse 1.5s infinite;
+  box-shadow: 0 0 8px rgba(240, 91, 112, 0.4);
 }
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
 
 .streamer-info {
   display: flex;
