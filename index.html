@@ -458,23 +458,27 @@ const CORRECT_PASSWORD = "Abc";
 
 let isFollowing = false;
 
+
 function followStreamer() {
   const button = document.getElementById("followButton");
   const count = document.getElementById("followerCount");
 
+  let followers = Number(count.textContent);
+
   if (isFollowing) {
-    return;
+    isFollowing = false;
+    followers -= 1;
+    button.textContent = "♡ 追蹤";
+    button.style.background = "#f3a9c5";
+  } else {
+    isFollowing = true;
+    followers += 1;
+    button.textContent = "✓ 已追蹤";
+    button.style.background = "#b8d9c1";
   }
 
-  isFollowing = true;
-
-  let followers = Number(count.textContent);
-  followers += 1;
-
   count.textContent = followers;
-  button.textContent = "✓ 已追蹤";
-  button.style.background = "#b8d9c1";
-  button.disabled = true;
+  button.disabled = false;
 }
 
 let viewerCount = 128;
