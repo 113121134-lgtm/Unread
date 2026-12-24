@@ -501,22 +501,34 @@ function toggleNotifications() {
   }
 }
 
+
 function followStreamer() {
   const button = document.getElementById("followButton");
   const count = document.getElementById("followerCount");
+  const notificationButton = document.getElementById("notificationButton");
 
   let followers = Number(count.textContent);
 
   if (isFollowing) {
     isFollowing = false;
     followers -= 1;
+
     button.textContent = "♡ 追蹤";
     button.style.background = "#f3a9c5";
+
+    notificationsEnabled = false;
+    notificationButton.textContent = "🔔 開啟通知";
+    notificationButton.style.background = "#f8dce8";
+    notificationButton.disabled = true;
+
   } else {
     isFollowing = true;
     followers += 1;
+
     button.textContent = "✓ 已追蹤";
     button.style.background = "#b8d9c1";
+
+    notificationButton.disabled = false;
   }
 
   count.textContent = followers;
