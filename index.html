@@ -483,6 +483,24 @@ const CORRECT_PASSWORD = "Abc";
 
 let isFollowing = false;
 
+let notificationsEnabled = false;
+
+function toggleNotifications() {
+  if (!isFollowing) return;
+
+  const button = document.getElementById("notificationButton");
+
+  notificationsEnabled = !notificationsEnabled;
+
+  if (notificationsEnabled) {
+    button.textContent = "🔔 通知已開啟";
+    button.style.background = "#b8d9c1";
+  } else {
+    button.textContent = "🔕 通知已關閉";
+    button.style.background = "#f8dce8";
+  }
+}
+
 
 function followStreamer() {
   const button = document.getElementById("followButton");
