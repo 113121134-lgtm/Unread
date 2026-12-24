@@ -378,6 +378,23 @@ body {
 }
 
 
+#followButton {
+  background: #f3a9c5;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+#followButton:hover {
+  background: #e98db1;
+}
+
+
     <div class="streamer-avatar">
       <img src="無標題53_20261221092136.png" alt="網紅頭像">
     </div>
@@ -390,9 +407,15 @@ body {
   <div class="streamer-bio">
     歡迎來到我的直播間！💕
   </div>
-  <div class="streamer-followers">
-    ♡ 1,280 位追蹤者
-  </div>
+
+<div class="streamer-followers">
+  ♡ <span id="followerCount">1280</span> 位追蹤者
+</div>
+
+<button id="followButton" onclick="followStreamer()">
+  ♡ 追蹤
+</button>
+
 </div>
 
     </div>
@@ -432,6 +455,28 @@ body {
 <script>
 
 const CORRECT_PASSWORD = "Abc";
+
+
+let isFollowing = false;
+
+function followStreamer() {
+  const button = document.getElementById("followButton");
+  const count = document.getElementById("followerCount");
+
+  if (isFollowing) {
+    return;
+  }
+
+  isFollowing = true;
+
+  let followers = Number(count.textContent);
+  followers += 1;
+
+  count.textContent = followers;
+  button.textContent = "✓ 已追蹤";
+  button.style.background = "#b8d9c1";
+  button.disabled = true;
+}
 
 let viewerCount = 128;
 
